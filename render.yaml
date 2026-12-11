@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cross-app-stationery-73586
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 60
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        sync: false          # paste your Supabase connection string in the Render dashboard
+      - key: PARTNER_API_URL
+        value: https://cross-app-bookshop-72865.onrender.com
+      - key: PARTNER_NAME
+        value: Bookshop 72865
+      - key: SHOP_NAME
+        value: Stationery Shop 73586

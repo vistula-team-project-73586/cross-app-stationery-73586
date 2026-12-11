@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ shop_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>✏️ {{ shop_name }}</h1>
+    <p>Notebooks, pens and more – plus books from our external supplier <strong>{{ partner_name }}</strong>.</p>
+  </header>
+
+  <main>
+    <!-- ============ SECTION 1: OUR PRODUCTS (our own database) ============ -->
+    <section class="card ours">
+      <h2>Our products <span class="badge badge-ours">our database</span></h2>
+
+      <form id="product-form">
+        <input type="hidden" id="product-id">
+        <input id="name" placeholder="Name *" required maxlength="120">
+        <input id="category" placeholder="Category" maxlength="60">
+        <input id="price" type="number" step="0.01" min="0" placeholder="Price (PLN) *" required>
+        <input id="stock" type="number" step="1" min="0" placeholder="Stock *" required>
+        <input id="description" class="wide" placeholder="Description" maxlength="500">
+        <button type="submit" id="save-btn">Add product</button>
+        <button type="button" id="cancel-btn" class="secondary" hidden>Cancel</button>
+      </form>
+      <p id="form-message" class="message"></p>
+
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Category</th><th>Description</th>
+              <th>Price</th><th>Stock</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="our-products"><tr><td colspan="7">Loading…</td></tr></tbody>
+      </table>
+    </section>
+
+    <!-- ===== SECTION 2: EXTERNAL SUPPLIER PRODUCTS (partner's REST API) ===== -->
+    <section class="card external">
+      <h2>External supplier products <span class="badge badge-external">from {{ partner_name }} API</span></h2>
+      <p class="hint">Fetched by our backend from the partner's <code>GET /api/products</code>. Read only.</p>
+      <div id="partner-status" class="status">Loading partner products… (a sleeping free server can take a while to wake up)</div>
+      <button id="reload-external" class="secondary">Reload partner products</button>
+
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Category</th><th>Description</th>
+              <th>Price</th><th>Stock</th><th>Supplier</th></tr>
+        </thead>
+        <tbody id="external-products"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    Student 73586 · Partner 72865 · Vistula University – Cross-Application REST API Integration ·
+    <a href="/api/products">/api/products</a>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

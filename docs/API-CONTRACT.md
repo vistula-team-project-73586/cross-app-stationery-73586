@@ -38,7 +38,7 @@ Accept: application/json
 | `currency` | string | yes | `"PLN"` |
 | `stock` | number | yes | `0` = out of stock |
 | `category` | string | no | e.g. `"Books"`, `"Electronics"` |
-| `supplier` | string | yes | the owning shop's display name, e.g. `"Bookshop 72865"` / `"Partner shop 73586"` |
+| `supplier` | string | yes | the owning shop's display name, e.g. `"Bookshop 72865"` / `"Stationery shop 73586"` |
 
 Rules:
 
